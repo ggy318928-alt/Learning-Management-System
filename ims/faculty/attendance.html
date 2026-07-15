@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management | EduSphere</title>
+    <style>
+        :root {
+            --ink: #1B1035; --ink-soft: #5B5470; --bg: #FAF9FC;
+            --surface: #FFFFFF; --border: #E7E3F0; --indigo: #4B2AAD;
+            --coral: #FF6B5B; --mint: #17B890; --indigo-light: #EFE9FE;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--bg); color: var(--ink-soft); display: flex; height: 100vh; overflow: hidden; }
+
+        /* Sidebar (Consistency) */
+        .sidebar { width: 260px; background-color: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+        .sidebar-header { height: 70px; display: flex; align-items: center; padding: 0 24px; border-bottom: 1px solid var(--border); }
+        .logo { font-size: 22px; font-weight: 700; color: var(--indigo); text-decoration: none; }
+        .nav-menu { flex: 1; padding: 20px 15px; list-style: none; }
+        .nav-link { display: block; padding: 12px 15px; text-decoration: none; color: var(--ink-soft); border-radius: 8px; margin-bottom: 5px; }
+        .nav-link.active { background-color: var(--indigo-light); color: var(--indigo); font-weight: 600; }
+
+        /* Main Content */
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+        .topbar { height: 70px; background-color: var(--surface); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 30px; position: sticky; top: 0; }
+        
+        .page-body { padding: 30px; }
+        .toolbar { display: flex; gap: 15px; margin-bottom: 20px; align-items: center; }
+        
+        /* Table Styles */
+        .table-container { 
+            background: var(--surface); 
+            border-radius: 12px; 
+            border: 1px solid var(--border); 
+            height: 60vh; 
+            overflow-y: auto; 
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th { position: sticky; top: 0; background-color: var(--bg); padding: 15px; text-align: left; border-bottom: 2px solid var(--border); color: var(--ink); }
+        td { padding: 12px 15px; border-bottom: 1px solid var(--border); }
+        
+        /* Action Buttons */
+        .btn { padding: 8px 16px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; }
+        .btn-submit { background-color: var(--indigo); color: white; }
+        .toggle-btn { padding: 4px 12px; font-size: 12px; border-radius: 4px; border: 1px solid var(--border); cursor: pointer; background: white; }
+        .toggle-btn.present { border-color: var(--mint); color: var(--mint); }
+        .toggle-btn.absent { border-color: var(--coral); color: var(--coral); }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header"><a href="#" class="logo">EduSphere</a></div>
+        <ul class="nav-menu">
+            <li><a href="http://127.0.0.1:5500/ims/dashboard.html/faculty-dashboard.html#" class="nav-link">Dashboard</a></li>
+            <li><a href="http://127.0.0.1:5500/ims/faculty/attendance.html" class="nav-link active">Attendance</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2>Mark Attendance</h2>
+            <button class="btn btn-submit">Save Attendance</button>
+        </header>
+
+        <div class="page-body">
+            <div class="toolbar">
+                <select style="padding: 10px; border-radius: 6px; border: 1px solid var(--border);">
+                    <option>Data Structures (CS-301)</option>
+                    <option>Algorithms Lab (CS-302L)</option>
+                    <option>Web Development (IT-205)</option>
+                    <option>Database Systems (DB-101)</option>
+                    <option>Software Engineering (SE-404)</option>
+                </select>
+                <input type="date" value="2026-07-12" style="padding: 9px; border-radius: 6px; border: 1px solid var(--border);">
+                <button class="btn" onclick="markAllPresent()">Mark All Present</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>Roll No</th><th>Student Name</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="studentTable">
+                        <!-- Script will inject 40 rows here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Generate 40 students
+        const table = document.getElementById('studentTable');
+        for (let i = 1; i <= 40; i++) {
+            table.innerHTML += `
+                <tr>
+                    <td>STU-2026-${100 + i}</td>
+                    <td>Student Name ${i}</td>
+                    <td>
+                        <button class="toggle-btn present" onclick="toggleStatus(this)">Present</button>
+                        <button class="toggle-btn" onclick="toggleStatus(this)">Absent</button>
+                    </td>
+                </tr>
+            `;
+        }
+
+        function toggleStatus(btn) {
+            const row = btn.parentElement;
+            const buttons = row.querySelectorAll('.toggle-btn');
+            buttons.forEach(b => b.classList.remove('present', 'absent'));
+            btn.classList.add(btn.innerText === 'Present' ? 'present' : 'absent');
+        }
+
+        function markAllPresent() {
+            const buttons = document.querySelectorAll('.toggle-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('present', 'absent');
+                if (btn.innerText === 'Present') btn.classList.add('present');
+            });
+        }
+    </script>
+</body>
+</html>

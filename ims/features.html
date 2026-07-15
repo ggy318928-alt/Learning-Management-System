@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features | EduSphere Institute Management</title>
+    <style>
+        /* --- CSS Reset & Global Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --ink: #1B1035;
+            --ink-soft: #5B5470;
+            --bg: #FAF9FC;
+            --surface: #FFFFFF;
+            --border: #E7E3F0;
+            --indigo: #4B2AAD;
+            --indigo-deep: #2E1868;
+            --coral: #FF6B5B;
+            --coral-soft: #FFE3DE;
+            --mint: #17B890;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink-soft);
+            line-height: 1.6;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--surface);
+            box-shadow: 0 2px 4px rgba(27, 16, 53, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--indigo);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink-soft);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--indigo);
+        }
+
+        .btn-login {
+            background-color: var(--indigo);
+            color: #ffffff !important;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease !important;
+        }
+
+        .btn-login:hover {
+            background-color: var(--indigo-deep);
+            transform: translateY(-1px);
+        }
+
+        /* --- Page Header --- */
+        .page-header {
+            background-color: var(--surface);
+            text-align: center;
+            padding: 60px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-header h1 {
+            font-size: 40px;
+            color: var(--ink);
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: var(--ink-soft);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Interactive Feature Deep Dives --- */
+        .deep-dive-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+
+        .row:nth-child(even) {
+            direction: rtl;
+        }
+
+        .row:nth-child(even) .text-content {
+            direction: ltr;
+        }
+
+        .text-content h2 {
+            font-size: 28px;
+            color: var(--ink);
+            margin-bottom: 15px;
+        }
+
+        .text-content p {
+            color: var(--ink-soft);
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 12px;
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--mint);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .visual-placeholder {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px -1px rgba(27, 16, 53, 0.05);
+        }
+
+        /* Mock UI code rendering inside placeholders */
+        .mock-ui-line {
+            height: 12px;
+            background-color: #F1EEF8;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+        .mock-ui-line.short { width: 60%; }
+        .mock-ui-line.medium { width: 80%; }
+        .mock-header {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        .mock-avatar {
+            width: 45px;
+            height: 45px;
+            background-color: var(--indigo);
+            border-radius: 50%;
+        }
+
+        /* --- Complete Management Grid --- */
+        .grid-section {
+            background-color: var(--surface);
+            padding: 80px 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .grid-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .grid-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .grid-title h2 {
+            font-size: 32px;
+            color: var(--ink);
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .mini-card {
+            border: 1px solid var(--border);
+            background: var(--bg);
+            padding: 24px;
+            border-radius: 8px;
+            transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .mini-card:hover {
+            border-color: var(--coral);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -8px rgba(46, 24, 104, 0.15);
+        }
+
+        .mini-card h4 {
+            font-size: 18px;
+            color: var(--ink);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mini-card p {
+            font-size: 14px;
+            color: var(--ink-soft);
+        }
+
+        /* --- CTA Section --- */
+        .cta-section {
+            background: linear-gradient(135deg, var(--indigo) 0%, var(--indigo-deep) 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn-white {
+            background-color: var(--coral);
+            color: #ffffff;
+            padding: 14px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-white:hover {
+            background-color: #FF5340;
+            transform: translateY(-2px);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 968px) {
+            .row {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                margin-bottom: 70px;
+            }
+            .row:nth-child(even) {
+                direction: ltr;
+            }
+            .grid-layout {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+            .page-header h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">EduSphere</a>
+            <ul class="nav-links">
+                  <li><a href="http://127.0.0.1:5500/ims/index.html">Home</a></li>
+                <li><a href="http://127.0.0.1:5500/ims/features.html">Features</a></li>
+                <li><a href="http://127.0.0.1:5500/ims/info.html">About</a></li>
+                <li><a href="http://127.0.0.1:5500/ims/contact.html">Contact</a></li>
+                <li><a href="http://127.0.0.1:5500/ims/login.html" class="btn-login">Portal Login</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="page-header">
+        <h1>Platform Components</h1>
+        <p>Explore the end-to-end administration tools engineered to manage modern school infrastructure modules seamlessly.</p>
+    </section>
+
+    <!-- Deep Dives -->
+    <section class="deep-dive-section">
+
+        <!-- Row 1: Student Information -->
+        <div class="row">
+            <div class="text-content">
+                <h2>Centralized Student Lifecycles</h2>
+                <p>Move away from disconnected spreadsheets. Access a comprehensive timeline of every single student from registration day up to alumni graduation status.</p>
+                <ul class="feature-list">
+                    <li>Customizable registration & application pipelines</li>
+                    <li>Integrated emergency contacts and profile indexing</li>
+                    <li>Automated tracking logs for document attachments</li>
+                    <li>Behavior tracking metrics and disciplinary records</li>
+                </ul>
+            </div>
+            <div class="visual-placeholder">
+                <div class="mock-header">
+                    <div class="mock-avatar"></div>
+                    <div style="flex: 1;">
+                        <div class="mock-ui-line short" style="background-color: var(--coral);"></div>
+                        <div class="mock-ui-line" style="width: 40%;"></div>
+                    </div>
+                </div>
+                <div class="mock-ui-line medium"></div>
+                <div class="mock-ui-line"></div>
+                <div class="mock-ui-line short"></div>
+            </div>
+        </div>
+
+        <!-- Row 2: Attendance Tracking -->
+        <div class="row">
+            <div class="text-content">
+                <h2>Automated Attendance Management</h2>
+                <p>Make data entry painless for educators. Take fast daily rolls or enable biometric integrations that update student dashboards instantly.</p>
+                <ul class="feature-list">
+                    <li>One-click lecture & home room attendance entry</li>
+                    <li>Instant SMS triggers directly to parents for absences</li>
+                    <li>Aggregated monthly reporting metrics for compliance</li>
+                    <li>Medical leaves and partial-day exceptions handling</li>
+                </ul>
+            </div>
+            <div class="visual-placeholder">
+                <div class="mock-header" style="justify-content: space-between;">
+                    <div class="mock-ui-line short" style="margin:0; width: 30%;"></div>
+                    <div style="width: 60px; height: 20px; background-color: var(--mint); border-radius: 4px;"></div>
+                </div>
+                <hr style="margin: 15px 0; border: 0; border-top: 1px solid var(--border);">
+                <div class="mock-ui-line medium"></div>
+                <div class="mock-ui-line"></div>
+                <div class="mock-ui-line short"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Complete Feature Grid Matrix -->
+    <section class="grid-section">
+        <div class="grid-container">
+            <div class="grid-title">
+                <h2>Additional Core Modules</h2>
+            </div>
+            <div class="grid-layout">
+                <!-- Module 1 -->
+                <div class="mini-card">
+                    <h4>📝 Gradebook Control</h4>
+                    <p>Weight testing schemas, process midterms, apply grading curves, and publish beautiful report cards directly to portals.</p>
+                </div>
+                <!-- Module 2 -->
+                <div class="mini-card">
+                    <h4>🏢 Inventory Logs</h4>
+                    <p>Track library book assignments, laboratory equipment assets, school laptops, and general physical infrastructure.</p>
+                </div>
+                <!-- Module 3 -->
+                <div class="mini-card">
+                    <h4>🚌 Transport Management</h4>
+                    <p>Maintain route allocations, track school vehicle driver information, and assign bus stops to student profiles.</p>
+                </div>
+                <!-- Module 4 -->
+                <div class="mini-card">
+                    <h4>💬 Broadcast Engine</h4>
+                    <p>Push real-time system alerts, email circular distributions, and coordinate group notices across the whole campus hierarchy.</p>
+                </div>
+                <!-- Module 5 -->
+                <div class="mini-card">
+                    <h4>🔐 Role Permissions</h4>
+                    <p>Granular access control settings. Grant specific viewing rights to accountants, principals, teachers, and registrars.</p>
+                </div>
+                <!-- Module 6 -->
+                <div class="mini-card">
+                    <h4>📊 Custom Analytics</h4>
+                    <p>Compile immediate compliance records, tracking admissions churn models and fiscal performance breakdowns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Footer -->
+    <section class="cta-section">
+        <h2>Ready to transform your administration workflows?</h2>
+        <p>Connect with a system layout technician to map out your digital transformation today.</p>
+        <a href="#" class="btn-white">Book System Walkthrough</a>
+    </section>
+
+</body>
+</html>

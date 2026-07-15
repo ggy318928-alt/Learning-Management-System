@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Report | EduSphere Admin</title>
+    <style>
+        :root {
+            --ink: #1B1035; --ink-soft: #5B5470; --bg: #FAF9FC;
+            --surface: #FFFFFF; --border: #E7E3F0; --indigo: #4B2AAD;
+            --coral: #FF6B5B; --mint: #17B890; --indigo-light: #EFE9FE;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--bg); color: var(--ink-soft); display: flex; height: 100vh; overflow: hidden; }
+
+        /* Sidebar (Consistency) */
+        .sidebar { width: 260px; background-color: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+        .sidebar-header { height: 70px; display: flex; align-items: center; padding: 0 24px; border-bottom: 1px solid var(--border); }
+        .logo { font-size: 22px; font-weight: 700; color: var(--indigo); text-decoration: none; }
+        .nav-menu { flex: 1; padding: 20px 15px; list-style: none; }
+        .nav-link { display: block; padding: 12px 15px; text-decoration: none; color: var(--ink-soft); border-radius: 8px; margin-bottom: 5px; }
+        .nav-link.active { background-color: var(--indigo-light); color: var(--indigo); font-weight: 600; }
+
+        /* Content */
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+        .topbar { height: 70px; background-color: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 30px; position: sticky; top: 0; }
+        .page-body { padding: 30px; }
+
+        /* Filters & Table */
+        .filter-bar { margin-bottom: 20px; display: flex; gap: 10px; align-items: center; }
+        .table-container { background: var(--surface); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: var(--bg); padding: 15px; text-align: left; border-bottom: 2px solid var(--border); color: var(--ink); font-size: 14px; }
+        td { padding: 15px; border-bottom: 1px solid var(--border); font-size: 14px; }
+        
+        .pending-text { color: var(--coral); font-weight: 700; }
+        .cleared-text { color: var(--mint); font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header"><a href="http://127.0.0.1:5500/ims/dashboard.html/admin-dashboard.html" class="logo">EduSphere</a></div>
+        <ul class="nav-menu">
+            <li><a href="http://127.0.0.1:5500/ims/dashboard.html/admin-dashboard.html" class="nav-link">Dashboard</a></li>
+            <li><a href="http://127.0.0.1:5500/ims/Admin/admin-fee-report.html" class="nav-link active">Fee Report</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar"><h2>Student Fee Overview</h2></header>
+
+        <div class="page-body">
+            <div class="filter-bar">
+                <select id="branchFilter" onchange="filterData()" style="padding: 10px; border-radius: 6px; border: 1px solid var(--border); width: 250px;">
+                    <option value="All">All Departments</option>
+                    <option value="B.Tech-1">B.Tech Branch 1</option>
+                    <option value="B.Tech-2">B.Tech Branch 2</option>
+                    <option value="B.Tech-3">B.Tech Branch 3</option>
+                    <option value="B.Tech-4">B.Tech Branch 4</option>
+                    <option value="B.Tech-5">B.Tech Branch 5</option>
+                    <option value="B.Tech-6">B.Tech Branch 6</option>
+                    <option value="B.Tech-7">B.Tech Branch 7</option>
+                    <option value="BCA">BCA</option>
+                    <option value="MBA">MBA</option>
+                    <option value="Other">Other</option>
+                </select>
+                <button onclick="filterData()" style="padding: 10px 20px; background: var(--indigo); color: white; border: none; border-radius: 6px; cursor: pointer;">Search</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Class</th>
+                            <th>Total Fees (₹)</th>
+                            <th>Pending (₹)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="feeTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const studentData = [
+            { id: 'STU-001', name: 'Aman Kumar', class: 'B.Tech-1', total: 150000, paid: 100000 },
+            { id: 'STU-002', name: 'Neha Sharma', class: 'BCA', total: 80000, paid: 80000 },
+            { id: 'STU-003', name: 'Rajesh Verma', class: 'MBA', total: 200000, paid: 150000 },
+            { id: 'STU-004', name: 'Priya Singh', class: 'B.Tech-7', total: 150000, paid: 50000 },
+            { id: 'STU-005', name: 'Amit Das', class: 'Other', total: 50000, paid: 0 }
+        ];
+
+        function filterData() {
+            const filter = document.getElementById('branchFilter').value;
+            const tbody = document.getElementById('feeTableBody');
+            tbody.innerHTML = '';
+
+            studentData.forEach(s => {
+                if (filter === 'All' || s.class === filter) {
+                    const pending = s.total - s.paid;
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${s.id}</td>
+                            <td>${s.name}</td>
+                            <td>${s.class}</td>
+                            <td>${s.total.toLocaleString()}</td>
+                            <td class="${pending > 0 ? 'pending-text' : 'cleared-text'}">₹${pending.toLocaleString()}</td>
+                            <td>${pending > 0 ? 'Pending' : 'Cleared'}</td>
+                        </tr>
+                    `;
+                }
+            });
+        }
+        // Initialize
+        filterData();
+    </script>
+</body>
+</html>

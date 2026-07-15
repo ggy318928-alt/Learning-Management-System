@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detailed Information | EduSphere Systems</title>
+    <style>
+        /* --- CSS Reset & Global Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --ink: #1B1035;
+            --ink-soft: #5B5470;
+            --bg: #FAF9FC;
+            --surface: #FFFFFF;
+            --border: #E7E3F0;
+            --indigo: #4B2AAD;
+            --indigo-deep: #2E1868;
+            --coral: #FF6B5B;
+            --coral-soft: #FFE3DE;
+            --mint: #17B890;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink-soft);
+            line-height: 1.6;
+        }
+
+        /* --- Fade-in on load --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .info-section {
+            animation: fadeInUp 0.6s ease both;
+        }
+        .info-section:nth-of-type(2) { animation-delay: 0.05s; }
+        .info-section:nth-of-type(3) { animation-delay: 0.1s; }
+        .info-section:nth-of-type(4) { animation-delay: 0.15s; }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--surface);
+            box-shadow: 0 2px 4px rgba(27, 16, 53, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--indigo);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink-soft);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--indigo);
+        }
+
+        .btn-login {
+            background-color: var(--indigo);
+            color: #ffffff !important;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease !important;
+        }
+
+        .btn-login:hover {
+            background-color: var(--indigo-deep);
+            transform: translateY(-1px);
+        }
+
+        /* --- Layout Container --- */
+        .info-layout {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+        }
+
+        /* --- Sidebar Navigation --- */
+        .sidebar-nav {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            background: var(--surface);
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .sidebar-nav h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #A9A2C0;
+            margin-bottom: 15px;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 4px;
+        }
+
+        .sidebar-nav a {
+            text-decoration: none;
+            color: var(--ink-soft);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.25s ease, background-color 0.25s ease, padding-left 0.25s ease;
+            display: block;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav a:hover {
+            color: var(--indigo);
+            background-color: var(--coral-soft);
+            padding-left: 16px;
+            border-left: 3px solid var(--coral);
+        }
+
+        /* --- Content Sections --- */
+        .main-content {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .info-section {
+            margin-bottom: 60px;
+            scroll-margin-top: 110px; /* Aligns correctly when clicking sidebar links */
+        }
+
+        .info-section h1 {
+            font-size: 36px;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .info-section h2 {
+            font-size: 24px;
+            color: var(--ink);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--coral-soft);
+            padding-bottom: 8px;
+        }
+
+        .info-section p {
+            color: var(--ink-soft);
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        /* --- Technical Specification Table --- */
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 15px;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .spec-table th, .spec-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .spec-table thead th {
+            background-color: var(--indigo);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .spec-table tbody th {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-weight: 600;
+            width: 30%;
+        }
+
+        .spec-table td {
+            color: var(--ink-soft);
+        }
+
+        .spec-table tbody tr {
+            transition: background-color 0.25s ease;
+        }
+
+        .spec-table tbody tr:hover {
+            background-color: var(--coral-soft);
+        }
+
+        .spec-table tbody tr:hover th {
+            background-color: transparent;
+        }
+
+        /* --- Steps Cards --- */
+        .step-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 20px;
+            background: var(--bg);
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 4px solid var(--indigo);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.3s ease,
+                        border-color 0.3s ease;
+        }
+
+        .step-item:hover {
+            transform: translateX(8px);
+            border-left-color: var(--coral);
+            box-shadow: 0 10px 20px -10px rgba(46, 24, 104, 0.2);
+        }
+
+        .step-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--indigo);
+            line-height: 1;
+            transition: color 0.3s ease;
+        }
+
+        .step-item:hover .step-number {
+            color: var(--coral);
+        }
+
+        .step-text h4 {
+            font-size: 18px;
+            color: var(--ink);
+            margin-bottom: 5px;
+        }
+
+        .step-text p {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 968px) {
+            .info-layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar-nav {
+                display: none; /* Hide sticky sidebar on smaller viewports */
+            }
+            .main-content {
+                padding: 25px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .info-section,
+            .sidebar-nav a,
+            .step-item,
+            .step-number,
+            .spec-table tbody tr {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">EduSphere</a>
+            <ul class="nav-links">
+               <li><a href="http://127.0.0.1:5500/ims/index.html">Home</a></li>
+                <li><a href="http://127.0.0.1:5500/ims/features.html">Features</a></li>
+                <li><a href="http://127.0.0.1:5500/ims/info.html">About</a></li>
+                <li><a href="http://127.0.0.1:5500/ims/contact.html">Contact</a></li>
+                <li><a href="http://127.0.0.1:5500/ims/login.html" class="btn-login">Portal Login</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="info-layout">
+
+        <aside class="sidebar-nav">
+            <h3>Document Index</h3>
+            <ul>
+                <li><a href="#overview">System Overview</a></li>
+                <li><a href="#specs">Technical Specs</a></li>
+                <li><a href="#security">Security & Compliance</a></li>
+                <li><a href="#deployment">Deployment Timeline</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+
+            <section id="overview" class="info-section">
+                <h1>Platform Documentation</h1>
+                <p style="font-size: 18px; color: var(--ink-soft); margin-bottom: 30px;">An analytical deep dive into the underlying architecture, environmental requisites, security frameworks, and technical configurations of the system.</p>
+
+                <h2>1. System Overview</h2>
+                <p>EduSphere is an enterprise-tier cloud native Institute Management System (IMS) engineered to abstract operational workloads away from physical campus nodes. The platform operates on isolated multitenant configurations, ensuring zero database bleed while servicing overlapping web requests from faculty and student cohorts natively.</p>
+                <p>By leveraging asynchronous microservices, the backend handles real-time grade calculations, parallelized financial billing routines, and rapid event notifications smoothly during intense end-of-semester surges.</p>
+            </section>
+
+            <section id="specs" class="info-section">
+                <h2>2. Technical Specifications</h2>
+                <p>The platform operates completely through modern web application clients, dispensing with local hardware provisioning configurations. The requirements details are outlined below:</p>
+
+                <table class="spec-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Specification Standard</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>Deployment Model</th>
+                            <td>Cloud-Hosted (AWS / Azure Native options available)</td>
+                        </tr>
+                        <tr>
+                            <th>Supported Clients</th>
+                            <td>Chrome 90+, Safari 14+, Edge Chromium, Firefox Desktop</td>
+                        </tr>
+                        <tr>
+                            <th>Database Backend</th>
+                            <td>PostgreSQL Cluster with real-time replication layers</td>
+                        </tr>
+                        <tr>
+                            <th>API Architecture</th>
+                            <td>RESTful endpoints secured over JSON Web Tokens (JWT)</td>
+                        </tr>
+                        <tr>
+                            <th>File Storage Limits</th>
+                            <td>Scalable unstructured object buckets (S3) matching tier capacities</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="security" class="info-section">
+                <h2>3. Security & Data Compliance</h2>
+                <p>Protecting confidential institutional variables and student records remains our primary design priority. Every architectural boundary enforces standardized security layers:</p>
+                <p><strong>Data Encryption:</strong> All transactions are locked behind cryptographic shields using AES-256 standard protocols at rest, supplemented by robust TLS 1.3 encryption mechanisms during transit across wide area networks.</p>
+                <p><strong>Regulatory Alignment:</strong> The codebase logic natively respects regional privacy paradigms, explicitly matching mandates outlined across global frameworks including FERPA, GDPR, and localized student protection statutes.</p>
+            </section>
+
+            <section id="deployment" class="info-section" style="margin-bottom: 0;">
+                <h2>4. Strategic Deployment Timeline</h2>
+                <p>Transitioning legacy structural architectures over to the unified EduSphere infrastructure follows a coordinated, four-tier onboarding pipeline:</p>
+
+                <div class="step-container">
+                    <div class="step-item">
+                        <div class="step-number">01</div>
+                        <div class="step-text">
+                            <h4>Database Structuring & Audits</h4>
+                            <p>Our migration technicians unpack legacy data file blocks, executing schema alignments to eliminate discrepancies prior to initial table injection.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-number">02</div>
+                        <div class="step-text">
+                            <h4>Configuration Syncing</h4>
+                            <p>Mapping unique academic structures into the system—including particular grading weights, rolling term definitions, and faculty authorization charts.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-number">03</div>
+                        <div class="step-text">
+                            <h4>Super-User & Staff Orientation</h4>
+                            <p>Targeted training cohorts are scheduled to walk registrars, administrative staff, and financial leads through active operational flows.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-number">04</div>
+                        <div class="step-text">
+                            <h4>Production Launch</h4>
+                            <p>Platform portals go live. The public domain hooks up to our DNS networks, admitting active student logins safely across the institution.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>

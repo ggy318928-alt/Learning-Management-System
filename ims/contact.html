@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | EduSphere Systems</title>
+    <style>
+        /* --- CSS Reset & Global Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --ink: #1B1035;
+            --ink-soft: #5B5470;
+            --bg: #FAF9FC;
+            --surface: #FFFFFF;
+            --border: #E7E3F0;
+            --indigo: #4B2AAD;
+            --indigo-deep: #2E1868;
+            --coral: #FF6B5B;
+            --coral-soft: #FFE3DE;
+            --mint: #17B890;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink-soft);
+            line-height: 1.6;
+        }
+
+        /* --- Fade-in on load --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .contact-form-container {
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .directory-card, .mock-map {
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .directory-container .directory-card:nth-of-type(1) { animation-delay: 0.05s; }
+        .directory-container .directory-card:nth-of-type(2) { animation-delay: 0.1s; }
+        .directory-container .mock-map { animation-delay: 0.15s; }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--surface);
+            box-shadow: 0 2px 4px rgba(27, 16, 53, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--indigo);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink-soft);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--indigo);
+        }
+
+        .btn-login {
+            background-color: var(--indigo);
+            color: #ffffff !important;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease !important;
+        }
+
+        .btn-login:hover {
+            background-color: var(--indigo-deep);
+            transform: translateY(-1px);
+        }
+
+        /* --- Page Header --- */
+        .page-header {
+            background-color: var(--surface);
+            text-align: center;
+            padding: 60px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-header h1 {
+            font-size: 40px;
+            color: var(--ink);
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: var(--ink-soft);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Contact Layout --- */
+        .contact-layout {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+        }
+
+        /* --- Form Column --- */
+        .contact-form-container {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(27, 16, 53, 0.03);
+        }
+
+        .contact-form-container h2 {
+            font-size: 24px;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .contact-form-container p {
+            color: var(--ink-soft);
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background-color: var(--bg);
+            color: var(--ink);
+            font-size: 15px;
+            transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--coral);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px var(--coral-soft);
+        }
+
+        .btn-submit {
+            background-color: var(--indigo);
+            color: #ffffff;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--indigo-deep);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -8px rgba(75, 42, 173, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        /* --- Directory Details Column --- */
+        .directory-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .directory-card {
+            background: var(--surface);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.3s ease,
+                        border-color 0.3s ease;
+        }
+
+        .directory-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 24px -10px rgba(46, 24, 104, 0.18);
+            border-color: var(--coral);
+        }
+
+        .directory-card h3 {
+            font-size: 18px;
+            color: var(--ink);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--coral-soft);
+            padding-bottom: 10px;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            width: 120px;
+            font-weight: 600;
+            color: var(--indigo);
+        }
+
+        .info-value {
+            color: var(--ink-soft);
+            flex: 1;
+        }
+
+        /* --- Mock Map Graphic --- */
+        .mock-map {
+            height: 200px;
+            background-color: var(--coral-soft);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--indigo-deep);
+            font-weight: 500;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .mock-map:hover {
+            box-shadow: 0 14px 24px -10px rgba(46, 24, 104, 0.18);
+        }
+
+        /* Grid lines to make it look like a map background */
+        .mock-map::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(75, 42, 173, 0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(75, 42, 173, 0.15) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.6;
+        }
+
+        @keyframes pinBounce {
+            0%, 100% { transform: rotate(-45deg) translateY(0); }
+            50% { transform: rotate(-45deg) translateY(-6px); }
+        }
+
+        .map-pin {
+            width: 24px;
+            height: 24px;
+            background-color: var(--coral);
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            position: absolute;
+            box-shadow: -2px 2px 4px rgba(46, 24, 104, 0.25);
+            animation: pinBounce 2.2s ease-in-out infinite;
+        }
+        .map-pin::after {
+            content: "";
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 7px; left: 7px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .contact-form-container,
+            .directory-card,
+            .mock-map,
+            .map-pin,
+            .btn-submit {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 968px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            .contact-form-container {
+                padding: 25px;
+            }
+            .page-header h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">EduSphere</a>
+            <ul class="nav-links">
+                   <li><a href="http://127.0.0.1:5500/ims/index.html">Home</a></li>
+                <li><a href="http://127.0.0.1:5500/ims/features.html">Features</a></li>
+                <li><a href="http://127.0.0.1:5500/ims/info.html">About</a></li>
+                <li><a href="http://127.0.0.1:5500/ims/contact.html">Contact</a></li>
+                <li><a href="http://127.0.0.1:5500/ims/login.html" class="btn-login">Portal Login</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <h1>Connect With Us</h1>
+        <p>Have operational queries or require live technical infrastructure assistance? Our deployment technicians are here to guide you.</p>
+    </section>
+
+    <div class="contact-layout">
+
+        <section class="contact-form-container">
+            <h2>Send a Message</h2>
+            <p>Fill out the parameters below, and a campus routing agent will assign your ticket to the correct team within 24 business hours.</p>
+
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Form submitted! (Mock Action)');">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="first-name">First Name</label>
+                        <input type="text" id="first-name" placeholder="John" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="last-name">Last Name</label>
+                        <input type="text" id="last-name" placeholder="Doe" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="email">Institutional Email</label>
+                        <input type="email" id="email" placeholder="j.doe@institute.edu" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="department">Primary Inquiry Department</label>
+                        <select id="department" required>
+                            <option value="" disabled selected>Select an option...</option>
+                            <option value="admissions">System Admissions & Tier Pricing</option>
+                            <option value="technical">Technical Architecture Support</option>
+                            <option value="billing">Billing & Ledger Integrations</option>
+                            <option value="compliance">Data Security & Compliance Audits</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="message">Detailed Message Context</label>
+                        <textarea id="message" rows="6" placeholder="Please outline your technical or operational concerns here..." required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Dispatch Message Token</button>
+            </form>
+        </section>
+
+        <aside class="directory-container">
+
+            <div class="directory-card">
+                <h3>🏢 Central Headquarters</h3>
+                <div class="info-row">
+                    <div class="info-label">Address</div>
+                    <div class="info-value">100 Tech Innovation Plaza,<br>Suite 400, Austin, TX 78701</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Office Hours</div>
+                    <div class="info-value">Mon - Fri: 8:00 AM - 5:00 PM CST</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Telephone</div>
+                    <div class="info-value">+1 (512) 555-0190</div>
+                </div>
+            </div>
+
+            <div class="directory-card">
+                <h3>🛠️ Specialized Department Routing</h3>
+                <div class="info-row">
+                    <div class="info-label">Admin Support</div>
+                    <div class="info-value">admin.ops@edusphere.net</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Dev & APIs</div>
+                    <div class="info-value">api.dev@edusphere.net</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Emergency SLA</div>
+                    <div class="info-value">+1 (800) 555-0143 (24/7 Tier 3 Only)</div>
+                </div>
+            </div>
+
+            <div class="mock-map">
+                <div class="map-pin"></div>
+                <span style="z-index: 10; margin-top: 50px;">Austin HQ Campus Map Grid</span>
+            </div>
+
+        </aside>
+    </div>
+
+</body>
+</html>

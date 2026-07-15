@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Status | EduSphere Admin</title>
+    <style>
+        :root {
+            --ink: #1B1035; --ink-soft: #5B5470; --bg: #FAF9FC;
+            --surface: #FFFFFF; --border: #E7E3F0; --indigo: #4B2AAD;
+            --indigo-light: #EFE9FE; --mint: #17B890; --coral: #FF6B5B;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--bg); color: var(--ink-soft); display: flex; height: 100vh; overflow: hidden; }
+
+        /* --- Sidebar & Layout --- */
+        .sidebar { width: 260px; background-color: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+        .sidebar-header { height: 70px; display: flex; align-items: center; padding: 0 24px; border-bottom: 1px solid var(--border); }
+        .logo { font-size: 22px; font-weight: 700; color: var(--indigo); text-decoration: none; }
+        .nav-menu { flex: 1; padding: 20px 15px; list-style: none; }
+        .nav-link { display: block; padding: 12px 15px; text-decoration: none; color: var(--ink-soft); border-radius: 8px; margin-bottom: 5px; }
+        .nav-link.active { background-color: var(--indigo-light); color: var(--indigo); font-weight: 600; }
+
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+        .topbar { height: 70px; background-color: var(--surface); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 30px; }
+        
+        .page-body { padding: 30px; display: flex; flex-direction: column; height: calc(100vh - 70px); }
+
+        /* Search Bar */
+        .search-box { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid var(--border); border-radius: 8px; }
+
+        /* Table */
+        .table-container { background: var(--surface); border-radius: 12px; border: 1px solid var(--border); flex-grow: 1; overflow-y: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        thead { position: sticky; top: 0; background: var(--bg); }
+        th { padding: 15px; text-align: left; border-bottom: 2px solid var(--border); color: var(--ink); }
+        td { padding: 12px 15px; border-bottom: 1px solid var(--border); font-size: 14px; }
+        
+        .badge { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+        .active-status { background: #dcfce7; color: #166534; }
+        .leave-status { background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header"><a href="#" class="logo">EduSphere</a></div>
+        <ul class="nav-menu">
+            <li><a href="http://127.0.0.1:5500/ims/dashboard.html/admin-dashboard.html" class="nav-link">Dashboard</a></li>
+            <li><a href="http://127.0.0.1:5500/ims/Admin/admin-faculty-status.html" class="nav-link active">Faculty Status</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2>Faculty Status (48 Teachers)</h2>
+        </header>
+
+        <div class="page-body">
+            <input type="text" id="searchInput" class="search-box" placeholder="Search by name or ID..." onkeyup="filterTable()">
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Name</th><th>Department</th><th>Status</th><th>Last Seen</th></tr>
+                    </thead>
+                    <tbody id="facultyTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const tbody = document.getElementById('facultyTableBody');
+        const statuses = ['Active', 'On Leave', 'In Meeting'];
+        
+        // Generate 48 teachers
+        for(let i=1; i<=48; i++) {
+            const status = statuses[Math.floor(Math.random() * statuses.length)];
+            const statusClass = status === 'Active' ? 'active-status' : 'leave-status';
+            
+            tbody.innerHTML += `
+                <tr class="teacher-row">
+                    <td>FAC-${100+i}</td>
+                    <td class="name">Prof. Name ${i}</td>
+                    <td>Computer Science</td>
+                    <td><span class="badge ${statusClass}">${status}</span></td>
+                    <td>${Math.floor(Math.random()*60)} mins ago</td>
+                </tr>
+            `;
+        }
+
+        function filterTable() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const rows = document.querySelectorAll('.teacher-row');
+            
+            rows.forEach(row => {
+                const name = row.querySelector('.name').innerText.toLowerCase();
+                row.style.display = name.includes(input) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements | EduSphere</title>
+    <style>
+        :root {
+            --ink: #1B1035; --ink-soft: #5B5470; --bg: #FAF9FC;
+            --surface: #FFFFFF; --border: #E7E3F0; --indigo: #4B2AAD;
+            --indigo-light: #EFE9FE; --coral: #FF6B5B; --mint: #17B890;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--bg); color: var(--ink-soft); display: flex; height: 100vh; overflow: hidden; }
+
+        /* --- Sidebar & Layout --- */
+        .sidebar { width: 260px; background-color: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+        .sidebar-header { height: 70px; display: flex; align-items: center; padding: 0 24px; border-bottom: 1px solid var(--border); }
+        .logo { font-size: 22px; font-weight: 700; color: var(--indigo); text-decoration: none; }
+        .nav-menu { flex: 1; padding: 20px 15px; list-style: none; }
+        .nav-link { display: block; padding: 12px 15px; text-decoration: none; color: var(--ink-soft); border-radius: 8px; margin-bottom: 5px; }
+        .nav-link.active { background-color: var(--indigo-light); color: var(--indigo); font-weight: 600; }
+
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+        .topbar { height: 70px; background-color: var(--surface); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 30px; position: sticky; top: 0; }
+        
+        .page-body { padding: 30px; max-width: 900px; }
+
+        /* --- Cards --- */
+        .card { background: var(--surface); padding: 25px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 25px; }
+        .card-header { margin-bottom: 20px; font-weight: 600; color: var(--ink); font-size: 18px; }
+
+        /* --- Form Elements --- */
+        .form-group { margin-bottom: 15px; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); outline: none; }
+        textarea { height: 100px; resize: none; }
+        .btn-post { background: var(--indigo); color: white; padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+
+        /* --- Announcement List --- */
+        .list-item { padding: 15px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; }
+        .list-item:last-child { border-bottom: none; }
+        .item-info h4 { color: var(--ink); margin-bottom: 5px; }
+        .item-info p { font-size: 14px; margin-bottom: 5px; }
+        .badge { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+        .badge-student { background: var(--indigo-light); color: var(--indigo); }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header"><a href="#" class="logo">EduSphere</a></div>
+        <ul class="nav-menu">
+            <li><a href="http://127.0.0.1:5500/ims/dashboard.html/faculty-dashboard.html#" class="nav-link">Dashboard</a></li>
+            <li><a href="http://127.0.0.1:5500/ims/faculty/announcement.html" class="nav-link active">Announcements</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2>Announcements</h2>
+        </header>
+
+        <div class="page-body">
+            <div class="card">
+                <div class="card-header">Create New Announcement</div>
+                <form id="announcementForm">
+                    <div class="form-group">
+                        <select id="audience" required>
+                            <option value="">Select Audience</option>
+                            <option>All Students</option>
+                            <option>B.Tech 3rd Year</option>
+                            <option>Faculty Only</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="title" placeholder="Announcement Title" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" placeholder="Type your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-post">Post Announcement</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Recent Announcements</div>
+                <div id="announcementFeed">
+                    <div class="list-item">
+                        <div class="item-info">
+                            <h4>Extra Class for Data Structures</h4>
+                            <p>All students are requested to attend the extra class tomorrow at 4 PM in Room 402.</p>
+                            <span style="font-size: 12px; color: var(--ink-soft);">July 12, 2026 - 10:30 AM</span>
+                        </div>
+                        <span class="badge badge-student">B.Tech 3rd Year</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('announcementForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('title').value;
+            const message = document.getElementById('message').value;
+            const audience = document.getElementById('audience').value;
+            const feed = document.getElementById('announcementFeed');
+
+            // Create new post element
+            const newPost = document.createElement('div');
+            newPost.className = 'list-item';
+            newPost.innerHTML = `
+                <div class="item-info">
+                    <h4>${title}</h4>
+                    <p>${message}</p>
+                    <span style="font-size: 12px; color: var(--ink-soft);">${new Date().toLocaleDateString()} - Just Now</span>
+                </div>
+                <span class="badge badge-student">${audience}</span>
+            `;
+
+            feed.prepend(newPost);
+            this.reset();
+        });
+    </script>
+</body>
+</html>

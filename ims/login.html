@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Login | EduSphere</title>
+    <style>
+        /* --- CSS Reset & Global Styles (Matching Index Page) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --ink: #1B1035;
+            --ink-soft: #5B5470;
+            --bg: #FAF9FC;
+            --surface: #FFFFFF;
+            --border: #E7E3F0;
+            --indigo: #4B2AAD;
+            --indigo-deep: #2E1868;
+            --coral: #FF6B5B;
+            --coral-soft: #FFE3DE;
+            --mint: #17B890;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink-soft);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Header & Navigation (Exact Match) --- */
+        header {
+            background-color: var(--surface);
+            box-shadow: 0 2px 4px rgba(27, 16, 53, 0.05);
+            width: 100%;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--indigo);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink-soft);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--indigo);
+        }
+
+        /* --- Login Container Setup --- */
+        .login-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .login-card {
+            position: relative;
+            background: var(--surface);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 25px -5px rgba(46, 24, 104, 0.05);
+            overflow: hidden;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        /* Bottom gradient glow line from index page feature cards */
+        .login-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--coral), var(--indigo));
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h2 {
+            color: var(--ink);
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            font-size: 15px;
+            color: var(--ink-soft);
+        }
+
+        /* --- Role Selector Tabs --- */
+        .role-selector {
+            display: flex;
+            background: var(--bg);
+            padding: 6px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 25px;
+        }
+
+        .role-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink-soft);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .role-btn.active {
+            background: var(--surface);
+            color: var(--indigo);
+            box-shadow: 0 2px 8px rgba(46, 24, 104, 0.08);
+        }
+
+        /* --- Form Elements --- */
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background-color: var(--bg);
+            color: var(--ink);
+            font-size: 15px;
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--indigo);
+            background-color: var(--surface);
+        }
+
+        /* Password Show/Hide Toggle */
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--ink-soft);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .password-toggle:hover {
+            color: var(--indigo);
+        }
+
+        /* --- Options Row (Remember Me & Forgot Pass) --- */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            accent-color: var(--indigo);
+            width: 16px;
+            height: 16px;
+        }
+
+        .forgot-password {
+            color: var(--indigo);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .forgot-password:hover {
+            color: var(--coral);
+        }
+
+        /* --- Submit Button --- */
+        .btn-submit {
+            width: 100%;
+            background-color: var(--indigo);
+            color: #ffffff;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(75, 42, 173, 0.25);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--indigo-deep);
+            transform: translateY(-1px);
+        }
+
+        /* --- Inline Error Message --- */
+        .form-error {
+            display: none;
+            background-color: var(--coral-soft);
+            color: var(--indigo-deep);
+            border: 1px solid var(--coral);
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .form-error.visible {
+            display: block;
+        }
+
+        /* --- Responsive Styles --- */
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none; /* Matching index page behavior */
+            }
+            .login-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">EduSphere</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="info.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="login-wrapper">
+        <div class="login-card">
+
+            <div class="login-header">
+                <h2>Welcome Back</h2>
+                <p>Please select your portal role to log in</p>
+            </div>
+
+            <div class="role-selector">
+                <button type="button" class="role-btn active" data-role="student">Student</button>
+                <button type="button" class="role-btn" data-role="faculty">Faculty</button>
+                <button type="button" class="role-btn" data-role="admin">Admin</button>
+            </div>
+
+            <div id="formError" class="form-error">Incorrect ID or password. Please try again.</div>
+
+            <form id="loginForm" action="#" method="POST">
+                <input type="hidden" id="userRole" name="role" value="student">
+
+                <div class="form-group">
+                    <label id="usernameLabel" for="username">Student ID / Email</label>
+                    <input type="text" id="username" class="form-control" placeholder="e.g., STU-2026-001" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+                        <button type="button" class="password-toggle" id="passwordToggle">SHOW</button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember"> Remember me
+                    </label>
+                    <a href="forgot-password.html" class="forgot-password">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-submit">Access Dashboard</button>
+            </form>
+
+        </div>
+    </main>
+
+    <script>
+        // --- Demo credentials (server-side auth would replace this in production) ---
+        const credentials = {
+            student: { id: "STU-2026-001", pass: "student123", redirect: "http://127.0.0.1:5500/ims/dashboard.html/student-dashboard.html" },
+            faculty: { id: "FAC-2026-045", pass: "faculty123", redirect: "http://127.0.0.1:5500/ims/dashboard.html/faculty-dashboard.html" },
+            admin:   { id: "admin_edusphere", pass: "admin123", redirect: "http://127.0.0.1:5500/ims/dashboard.html/admin-dashboard.html" }
+        };
+
+        const roleLabels = {
+            student: { label: "Student ID / Email", placeholder: "e.g., STU-2026-001" },
+            faculty: { label: "Faculty ID / Email", placeholder: "e.g., FAC-2026-045" },
+            admin:   { label: "Admin Username / Email", placeholder: "e.g., admin_edusphere" }
+        };
+
+        const roleButtons = document.querySelectorAll(".role-btn");
+        const userRoleInput = document.getElementById("userRole");
+        const usernameLabel = document.getElementById("usernameLabel");
+        const usernameInput = document.getElementById("username");
+        const passwordInput = document.getElementById("password");
+        const passwordToggle = document.getElementById("passwordToggle");
+        const loginForm = document.getElementById("loginForm");
+        const formError = document.getElementById("formError");
+
+        // --- Role tab switching ---
+        roleButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const role = btn.dataset.role;
+                userRoleInput.value = role;
+
+                roleButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+
+                usernameLabel.innerText = roleLabels[role].label;
+                usernameInput.placeholder = roleLabels[role].placeholder;
+
+                formError.classList.remove("visible");
+            });
+        });
+
+        // --- Show / hide password ---
+        passwordToggle.addEventListener("click", () => {
+            const isHidden = passwordInput.type === "password";
+            passwordInput.type = isHidden ? "text" : "password";
+            passwordToggle.innerText = isHidden ? "HIDE" : "SHOW";
+        });
+
+        // --- Single, unified login handler ---
+        loginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const role = userRoleInput.value;
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value;
+            const expected = credentials[role];
+
+            if (username === expected.id && password === expected.pass) {
+                formError.classList.remove("visible");
+                window.location.href = expected.redirect;
+            } else {
+                formError.classList.add("visible");
+            }
+        });
+    </script>
+</body>
+</html>

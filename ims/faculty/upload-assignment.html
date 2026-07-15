@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Assignment | EduSphere</title>
+    <style>
+        :root {
+            --ink: #1B1035; --ink-soft: #5B5470; --bg: #FAF9FC;
+            --surface: #FFFFFF; --border: #E7E3F0; --indigo: #4B2AAD;
+            --indigo-light: #EFE9FE; --coral: #FF6B5B; --mint: #17B890;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--bg); color: var(--ink-soft); display: flex; height: 100vh; overflow: hidden; }
+
+        /* --- Sidebar & Layout --- */
+        .sidebar { width: 260px; background-color: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+        .sidebar-header { height: 70px; display: flex; align-items: center; padding: 0 24px; border-bottom: 1px solid var(--border); }
+        .logo { font-size: 22px; font-weight: 700; color: var(--indigo); text-decoration: none; }
+        .nav-menu { flex: 1; padding: 20px 15px; list-style: none; }
+        .nav-link { display: block; padding: 12px 15px; text-decoration: none; color: var(--ink-soft); border-radius: 8px; margin-bottom: 5px; }
+        .nav-link.active { background-color: var(--indigo-light); color: var(--indigo); font-weight: 600; }
+
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+        .topbar { height: 70px; background-color: var(--surface); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 30px; position: sticky; top: 0; }
+        
+        .page-body { padding: 30px; max-width: 800px; }
+
+        /* --- Form Styling --- */
+        .upload-card { background: var(--surface); padding: 30px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--ink); }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); outline: none; }
+        textarea { height: 120px; resize: none; }
+
+        .file-upload-zone { 
+            border: 2px dashed var(--border); padding: 40px; text-align: center; 
+            border-radius: 8px; cursor: pointer; transition: border-color 0.3s;
+        }
+        .file-upload-zone:hover { border-color: var(--indigo); }
+        
+        .btn-submit { background-color: var(--indigo); color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; }
+        .btn-submit:hover { opacity: 0.9; }
+
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header"><a href="#" class="logo">EduSphere</a></div>
+        <ul class="nav-menu">
+            <li><a href="http://127.0.0.1:5500/ims/dashboard.html/faculty-dashboard.html" class="nav-link">Dashboard</a></li>
+            <li><a href="http://127.0.0.1:5500/ims/faculty/upload-assignment.html" class="nav-link active">Upload Assignment</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2>New Assignment</h2>
+        </header>
+
+        <div class="page-body">
+            <div class="upload-card">
+                <form id="assignmentForm">
+                    <div class="form-group">
+                        <label>Select Class</label>
+                        <select required>
+                            <option value="">-- Choose Class --</option>
+                            <option>Data Structures (CS-301)</option>
+                            <option>Algorithms Lab (CS-302L)</option>
+                            <option>Web Development (IT-205)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Assignment Title</label>
+                        <input type="text" placeholder="e.g. Mid-term Report on Arrays" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Instructions / Description</label>
+                        <textarea placeholder="Write assignment details here..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload File (PDF/Docs)</label>
+                        <div class="file-upload-zone" onclick="document.getElementById('fileInput').click()">
+                            <p>Click to upload or drag & drop files</p>
+                            <input type="file" id="fileInput" hidden>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Publish Assignment</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('assignmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Assignment Uploaded Successfully!');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

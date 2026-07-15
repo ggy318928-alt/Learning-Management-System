@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Schedule | EduSphere</title>
+    <style>
+        /* --- Shared Variables & Global Styles --- */
+        :root {
+            --ink: #1B1035;
+            --ink-soft: #5B5470;
+            --bg: #FAF9FC;
+            --surface: #FFFFFF;
+            --border: #E7E3F0;
+            --indigo: #4B2AAD;
+            --indigo-light: #EFE9FE;
+            --coral: #FF6B5B;
+            --mint: #17B890;
+            --mint-light: #D6F5ED;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--bg); color: var(--ink-soft); display: flex; height: 100vh; overflow: hidden; }
+
+        /* --- Sidebar & Layout Structure (Consistent) --- */
+        .sidebar { width: 260px; background-color: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+        .sidebar-header { height: 70px; display: flex; align-items: center; padding: 0 24px; border-bottom: 1px solid var(--border); }
+        .logo { font-size: 22px; font-weight: 700; color: var(--indigo); text-decoration: none; }
+        .nav-menu { flex: 1; padding: 20px 15px; list-style: none; overflow-y: auto; }
+        .nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 15px; text-decoration: none; color: var(--ink-soft); font-weight: 500; border-radius: 8px; }
+        .nav-link.active { background-color: var(--indigo-light); color: var(--indigo); }
+        
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+        .topbar { height: 70px; background-color: var(--surface); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 30px; }
+
+        /* --- Schedule Page Specific --- */
+        .page-body { padding: 30px; }
+        .header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .btn-primary { background-color: var(--indigo); color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; cursor: pointer; }
+
+        /* --- Table Styling --- */
+        .table-container { 
+            background: var(--surface); 
+            border-radius: 12px; 
+            border: 1px solid var(--border); 
+            overflow-x: auto; /* Required for mobile */
+            padding: 20px;
+        }
+
+        .schedule-table { width: 100%; border-collapse: collapse; min-width: 800px; }
+        .schedule-table th, .schedule-table td { 
+            border: 1px solid var(--border); 
+            padding: 15px; 
+            text-align: center; 
+            vertical-align: top;
+        }
+        .schedule-table th { background-color: var(--bg); font-weight: 600; color: var(--ink); }
+
+        /* --- Class Card inside Table --- */
+        .class-card { 
+            padding: 10px; 
+            border-radius: 6px; 
+            font-size: 13px; 
+            text-align: left;
+            margin-bottom: 5px;
+        }
+        .theory { background-color: var(--indigo-light); color: var(--indigo); border-left: 4px solid var(--indigo); }
+        .lab { background-color: var(--mint-light); color: var(--mint); border-left: 4px solid var(--mint); }
+        .class-title { font-weight: 700; display: block; }
+        .class-room { font-size: 11px; opacity: 0.8; margin-top: 4px; display: block; }
+
+        @media (max-width: 768px) { .sidebar { display: none; } }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header"><a href="http://127.0.0.1:5500/ims/dashboard.html/faculty-dashboard.html#" class="logo">EduSphere</a></div>
+        <ul class="nav-menu">
+            <li><a href="http://127.0.0.1:5500/ims/dashboard.html/faculty-dashboard.html#" class="nav-link">Dashboard</a></li>
+            <li><a href="http://127.0.0.1:5500/ims/faculty/faculty-schedule.html" class="nav-link active">My Schedule</a></li>
+            <li><a href="http://127.0.0.1:5500/ims/faculty/faculty-attendance.html" class="nav-link">Attendance</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2>Weekly Timetable</h2>
+            <div style="font-weight: 600;">Prof. Sharma</div>
+        </header>
+
+        <div class="page-body">
+            <div class="header-actions">
+                <p>Academic Session: July - December 2026</p>
+                <a href="#" class="btn-primary">Download PDF</a>
+            </div>
+
+            <div class="table-container">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Monday</th>
+                            <th>Tuesday</th>
+                            <th>Wednesday</th>
+                            <th>Thursday</th>
+                            <th>Friday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>09:00 AM</strong></td>
+                            <td>
+                                <div class="class-card theory">
+                                    <span class="class-title">Data Structures</span>
+                                    <span>CS-301 | Sec-A</span>
+                                    <span class="class-room">Room 402</span>
+                                </div>
+                            </td>
+                            <td>-</td>
+                            <td>
+                                <div class="class-card theory">
+                                    <span class="class-title">Data Structures</span>
+                                    <span>CS-301 | Sec-B</span>
+                                    <span class="class-room">Room 402</span>
+                                </div>
+                            </td>
+                            <td>-</td>
+                            <td>
+                                <div class="class-card theory">
+                                    <span class="class-title">Data Structures</span>
+                                    <span>CS-301 | Sec-A</span>
+                                    <span class="class-room">Room 402</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>11:00 AM</strong></td>
+                            <td>
+                                <div class="class-card lab">
+                                    <span class="class-title">Algorithms Lab</span>
+                                    <span>CS-302L | Sec-A</span>
+                                    <span class="class-room">Lab 2</span>
+                                </div>
+                            </td>
+                            <td>-</td>
+                            <td>
+                                <div class="class-card theory">
+                                    <span class="class-title">Web Dev</span>
+                                    <span>IT-205 | Sec-C</span>
+                                    <span class="class-room">Room 205</span>
+                                </div>
+                            </td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>01:30 PM</strong></td>
+                            <td>-</td>
+                            <td>
+                                <div class="class-card theory">
+                                    <span class="class-title">Web Dev</span>
+                                    <span>IT-205 | Sec-C</span>
+                                    <span class="class-room">Room 205</span>
+                                </div>
+                            </td>
+                            <td>-</td>
+                            <td>
+                                <div class="class-card lab">
+                                    <span class="class-title">Web Dev Lab</span>
+                                    <span>IT-205L | Sec-C</span>
+                                    <span class="class-room">Lab 4</span>
+                                </div>
+                            </td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
